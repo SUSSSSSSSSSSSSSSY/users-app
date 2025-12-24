@@ -1,0 +1,10 @@
+<h3>Редагувати користувача</h3>
+
+<form #f="ngForm" (ngSubmit)="save(f)">
+
+  <input name="name" [(ngModel)]="user.name" required minlength="3">
+  <input name="email" [(ngModel)]="user.email" required email>
+  <input type="number" name="age" [(ngModel)]="user.age" min="19">
+
+  <button [disabled]="f.invalid">Зберегти</button>
+</form>

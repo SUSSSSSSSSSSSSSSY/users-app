@@ -1,0 +1,36 @@
+<h2>Додати користувача (Reactive)</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="submit()">
+
+  <input placeholder="Ім'я" formControlName="name">
+  <div *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+    Ім'я обов'язкове (мін. 3 символи)
+  </div>
+
+  <input placeholder="Email" formControlName="email">
+  <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+    Невірний email
+  </div>
+
+  <input type="number" placeholder="Вік" formControlName="age">
+  <div *ngIf="userForm.get('age')?.invalid && userForm.get('age')?.touched">
+    Вік > 18
+  </div>
+
+  <button [disabled]="userForm.invalid">Додати</button>
+</form>
+
+<hr>
+
+<h2>Список користувачів</h2>
+
+<ul>
+  <li *ngFor="let u of users" [@userAnim]>
+    <span (click)="selectUser(u.id)">
+      {{u.name}} ({{u.email}}) — {{u.age}} років
+    </span>
+    <button (click)="deleteUser(u.id)">Видалити</button>
+  </li>
+</ul>
+
+<app-user-edit *ngIf="selectedId" [userId]="selectedId"></app-user-edit>
